@@ -9,37 +9,50 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // GradRight brand purple scale
         brand: {
-          50: "#f5f3ff",
-          100: "#ede9fe",
-          200: "#ddd6fe",
-          300: "#c4b5fd",
-          400: "#a78bfa",
-          500: "#8b5cf6",
-          600: "#7c3aed",
-          700: "#6d28d9",
-          800: "#5b21b6",
-          900: "#4c1d95",
+          50: "#f4f2ff",
+          100: "#e8e3ff",
+          200: "#cbc1fb",
+          300: "#b29fff",
+          400: "#8e6cf9",
+          500: "#782bff",
+          600: "#7028ef", // primary
+          700: "#520ad0", // hover / pressed
+          800: "#390094",
+          900: "#280068",
         },
-        page: "#f6f6f8",
+        page: "#faf9fd",
         card: "#ffffff",
+        sunken: "#f7f7f9",
+        tint: "#f4f2ff",
         ink: {
-          DEFAULT: "#111827",
-          soft: "#374151",
-          muted: "#6b7280",
-          faint: "#9ca3af",
+          DEFAULT: "#211a30",
+          soft: "#3c3a53",
+          muted: "#655e73",
+          faint: "#8a8496",
         },
-        line: "#ececf0",
+        line: "#ececf1",
+        "line-strong": "#e4e4e9",
+        // Dark navy sidebar + gradient accent
+        night: {
+          DEFAULT: "#131023",
+          900: "#121022",
+          end: "#32146c",
+        },
+        rating: "#ffd45a",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06)",
+        card: "0 1px 2px rgba(18, 16, 34, 0.03)",
+        float: "0 16px 48px 0 rgba(33, 26, 48, 0.06)",
       },
       borderRadius: {
         xl: "0.875rem",
-        "2xl": "1.125rem",
+        "2xl": "1rem", // 16px — GradRight card radius
+        "3xl": "1.25rem", // 20px — hero/accent cards
       },
     },
   },

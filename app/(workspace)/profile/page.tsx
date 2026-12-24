@@ -191,7 +191,7 @@ export default function ProfilePage({ searchParams }: { searchParams: { tab?: st
           <BadgeCheck className="h-8 w-8 text-brand-500" />
           <h2 className="text-lg font-semibold text-ink">{TABS.find((t) => t.key === tab)?.label ?? "Section"}</h2>
           <p className="max-w-sm text-sm text-ink-muted">This section is part of the counselor profile editor. Switch to Overview to edit identity, contact and professional background.</p>
-          <Link href="/profile?tab=edit" className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Back to Overview</Link>
+          <Link href="/profile?tab=edit" className="mt-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Back to Overview</Link>
         </div>
       )}
     </>

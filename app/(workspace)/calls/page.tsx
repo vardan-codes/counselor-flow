@@ -73,7 +73,7 @@ export default function CallsPage() {
                 <p className="flex items-center gap-2 text-sm font-semibold text-ink">{ongoingMeet.student.name} <KindBadge kind={ongoingMeet.student.kind} /></p>
                 <p className="text-xs font-medium text-rose-600">{ongoingMeet.note}</p>
               </div>
-              <button className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">Join now</button>
+              <button className="rounded-full bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">Join now</button>
               <button className="text-ink-faint hover:text-ink"><MessageSquare className="h-4 w-4" /></button>
               <button className="text-ink-faint hover:text-ink"><MoreVertical className="h-4 w-4" /></button>
             </div>
@@ -92,7 +92,7 @@ export default function CallsPage() {
                     <p className="flex items-center gap-2 text-sm font-semibold text-ink">{m.student.name} <KindBadge kind={m.student.kind} /></p>
                     <p className="text-xs text-ink-muted">{m.duration} · {m.note}</p>
                   </div>
-                  <button className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-50">Join</button>
+                  <button className="rounded-full border border-line-strong px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-50">Join</button>
                   <button className="text-ink-faint hover:text-ink"><MessageSquare className="h-4 w-4" /></button>
                   <button className="text-ink-faint hover:text-ink"><MoreVertical className="h-4 w-4" /></button>
                 </li>

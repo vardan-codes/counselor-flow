@@ -1,31 +1,36 @@
-import { PageHeader, DateRangeButton, NotifBell } from "@/components/topbar";
+import { NotifBell } from "@/components/topbar";
 import {
+  WhatsNew,
   FunnelCard,
-  StudentConnects,
   UpcomingMeets,
-  CommunityCard,
-  RecentActivity,
+  JourneyCard,
+  LatestCommunity,
 } from "@/components/dashboard";
+import { greeting } from "@/lib/data";
 
 export default function DashboardPage() {
   return (
     <>
-      <PageHeader title="Dashboard">
-        <DateRangeButton />
+      <header className="mb-6 flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-[28px] font-semibold leading-9 tracking-tight text-ink">{greeting.title}</h1>
+          <p className="text-[15px] leading-6 text-ink-muted">{greeting.subtitle}</p>
+        </div>
         <NotifBell />
-      </PageHeader>
+      </header>
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-        <div className="flex flex-col gap-5 xl:col-span-2">
-          <FunnelCard />
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <StudentConnects />
+      <div className="flex flex-col gap-6">
+        <WhatsNew />
+
+        <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+          <div className="flex min-w-0 flex-col gap-6 xl:flex-[3]">
+            <FunnelCard />
             <UpcomingMeets />
           </div>
-        </div>
-        <div className="flex flex-col gap-5">
-          <CommunityCard />
-          <RecentActivity />
+          <aside className="flex flex-col gap-6 xl:flex-[2]">
+            <JourneyCard />
+            <LatestCommunity />
+          </aside>
         </div>
       </div>
     </>

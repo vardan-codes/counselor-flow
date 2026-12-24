@@ -49,7 +49,7 @@ export default function TransactionsPage() {
             <span className="grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-ink-muted"><Landmark className="h-6 w-6" /></span>
             <p className="mt-3 text-sm font-semibold text-ink">No payout bank yet</p>
             <p className="mt-1 max-w-xs text-xs text-ink-muted">Link an account to withdraw connect fees. You can add up to 2.</p>
-            <button className="mt-4 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Add bank</button>
+            <button className="mt-4 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Add bank</button>
           </div>
         </section>
       </div>

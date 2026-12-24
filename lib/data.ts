@@ -324,6 +324,66 @@ export const trending = [
   { topic: "SOP tips", count: "1 post" },
 ];
 
+// ---------- Home page (dashboard redesign) ----------
+export const greeting = {
+  title: "Good evening, Priya",
+  subtitle: "Your session with Aarav Reddy is on now, with 3 more later today",
+  lastVisit: "Since your last visit on Sat 19 Dec",
+};
+
+export type WhatsNew = { label: string; value: string; action: string; icon: "eye" | "user" | "calendar" | "message" };
+export const whatsNew: WhatsNew[] = [
+  { label: "Profile impressions", value: "214", action: "View trend", icon: "eye" },
+  { label: "Profile visits", value: "86", action: "See visitors", icon: "user" },
+  { label: "Sessions booked", value: "6", action: "View", icon: "calendar" },
+  { label: "Chat messages", value: "5", action: "Reply", icon: "message" },
+];
+
+// Funnel figures per time range, matching the Design canvas
+export const funnelRanges: Record<string, number[]> = {
+  "7": [382, 149, 47, 29],
+  "30": [1468, 587, 176, 106],
+  "90": [3210, 1252, 363, 211],
+};
+export const funnelLabels = ["Profile impressions", "Profile viewed", "Bookings started", "Bookings completed"];
+
+export type HomeMeet = { time: string; name: string; meta: string; live?: boolean };
+export type MeetDay = { title: string; meets: HomeMeet[] };
+export const upcomingDays: MeetDay[] = [
+  {
+    title: "Today, Tue 22 Dec",
+    meets: [
+      { time: "5:45 PM", name: "Aarav Reddy", meta: "Student, 45 min left", live: true },
+      { time: "7:00 PM", name: "Sohan Malhotra", meta: "Parent, 30 min" },
+      { time: "7:45 PM", name: "Manav Banerjee", meta: "Student, 45 min" },
+      { time: "8:45 PM", name: "Kiara Nair", meta: "Parent, 60 min" },
+    ],
+  },
+  {
+    title: "Tomorrow, Wed 23 Dec",
+    meets: [
+      { time: "10:00 AM", name: "Meera Kapoor", meta: "Student, 30 min" },
+      { time: "11:30 AM", name: "Isha Chawla", meta: "Student, 45 min" },
+      { time: "4:00 PM", name: "Ravi Das", meta: "Parent, 30 min" },
+    ],
+  },
+];
+
+export const journey = {
+  rating: "4.8",
+  reviews: "126 reviews",
+  impressions: "12,840",
+  connects: "412",
+};
+
+export type LatestPost = { initials: string; name: string; when: string; text: string; stats: string };
+export const latestPosts: LatestPost[] = [
+  { initials: "NJ", name: "Naina Jain", when: "20 min ago", text: "Is it too late to apply for Fall 2027 if my IELTS is in January?", stats: "4 replies" },
+  { initials: "KS", name: "Kabira Saxena", when: "1 hr ago", text: "Got my first admit today. How do I compare the scholarship with a loan offer?", stats: "12 replies" },
+  { initials: "AS", name: "Aisha Singh", when: "3 hr ago", text: "Can someone review how I have framed my career gap in my SOP?", stats: "7 replies" },
+  { initials: "RD", name: "Ravi Das", when: "Yesterday", text: "Which documents should parents keep ready for the education loan?", stats: "9 replies" },
+];
+
 // ---------- Chats ----------
 export type ChatMsg = { from: "me" | "them"; text: string; time: string };
 export type Conversation = {

@@ -12,8 +12,9 @@ body {
 }
 
 body {
-  background-color: #f6f6f8;
-  color: #111827;
+  background-color: #faf9fd;
+  color: #211a30;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -37,7 +38,7 @@ body {
 
 @layer components {
   .card {
-    @apply rounded-2xl bg-card shadow-card ring-1 ring-line/70;
+    @apply rounded-2xl bg-card shadow-card ring-1 ring-line;
   }
   .stat-up {
     @apply text-emerald-600;

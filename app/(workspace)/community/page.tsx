@@ -30,8 +30,8 @@ export default function CommunityPage() {
               className="w-full resize-none rounded-xl border border-line bg-slate-50 p-3 text-sm outline-none focus:border-brand-300 focus:bg-white"
             />
             <div className="mt-3 flex justify-end gap-2">
-              <button className="rounded-lg px-4 py-2 text-sm font-medium text-ink-muted hover:bg-slate-100">Cancel</button>
-              <button className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Post</button>
+              <button className="rounded-full px-4 py-2 text-sm font-medium text-ink-muted hover:bg-slate-100">Cancel</button>
+              <button className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Post</button>
             </div>
           </section>
 

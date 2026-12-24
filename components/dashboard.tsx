@@ -5,72 +5,48 @@ import { useState } from "react";
 import {
   Eye,
   UserRound,
-  ClipboardList,
-  CalendarCheck,
+  CalendarDays,
   MessageSquare,
-  MoreVertical,
-  ArrowUp,
+  MoreHorizontal,
+  Video,
+  Star,
+  Users,
+  PenLine,
 } from "lucide-react";
-import { Avatar } from "@/components/avatar";
-import { Sparkline } from "@/components/charts";
 import {
-  funnel,
-  sparkline,
-  buildConnects,
-  buildActivity,
-  ongoingMeet,
-  upcomingMeets,
+  whatsNew,
+  funnelRanges,
+  funnelLabels,
+  upcomingDays,
+  journey,
+  latestPosts,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-const FUNNEL_ICONS = [Eye, UserRound, ClipboardList, CalendarCheck];
-const FUNNEL_BG = ["bg-blue-50 text-blue-600", "bg-violet-50 text-violet-600", "bg-orange-50 text-orange-600", "bg-green-50 text-green-600"];
+const NEW_ICONS = { eye: Eye, user: UserRound, calendar: CalendarDays, message: MessageSquare } as const;
 
-export function FunnelCard() {
-  const [on, setOn] = useState(true);
+export function WhatsNew() {
   return (
-    <section className="card p-5">
-      <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-ink">Funnel</h2>
-        <label className="flex items-center gap-2 text-sm text-ink-muted">
-          <button
-            role="switch"
-            aria-checked={on}
-            aria-label="Show booking funnel"
-            onClick={() => setOn((v) => !v)}
-            className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-brand-600" : "bg-slate-300")}
-          >
-            <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", on ? "left-[22px]" : "left-0.5")} />
-          </button>
-          Funnel
-        </label>
+    <section aria-label="What's new" className="flex flex-col gap-2">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base font-semibold tracking-tight text-ink">What&apos;s new</h2>
+        <span className="text-[13px] text-ink-muted">Since your last visit on Sat 19 Dec</span>
       </div>
-
-      <div className="divide-y divide-line/70">
-        {funnel.map((stage, i) => {
-          const Icon = FUNNEL_ICONS[i];
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {whatsNew.map((s) => {
+          const Icon = NEW_ICONS[s.icon];
           return (
-            <div key={stage.key} className="grid grid-cols-[minmax(130px,1fr)_minmax(0,2fr)_auto] items-center gap-4 py-3.5">
-              <div className="flex items-center gap-3">
-                <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full", FUNNEL_BG[i])}>
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+            <div key={s.label} className="card flex flex-col gap-4 p-5">
+              <span className="flex items-center gap-3">
+                <span className="grid h-9 w-9 place-items-center rounded-xl border border-brand-100 bg-brand-50 text-brand-700">
+                  <Icon className="h-5 w-5" strokeWidth={1.6} />
                 </span>
-                <div className="leading-tight">
-                  <p className="text-sm font-semibold text-ink">{stage.label}</p>
-                  {stage.pct != null && (
-                    <p className="text-xs text-ink-muted">{stage.pct}% of previous stage</p>
-                  )}
-                </div>
-              </div>
-              <div className="h-10">
-                <Sparkline values={sparkline(i + 3, 44, 0.3)} color={stage.tone} fill={i === 3} />
-              </div>
-              <div className="text-right">
-                <p className="text-lg font-semibold text-ink">{stage.value.toLocaleString("en-IN")}</p>
-                <p className="flex items-center justify-end gap-0.5 text-xs font-medium text-emerald-600">
-                  <ArrowUp className="h-3 w-3" /> {stage.delta}% from last month
-                </p>
-              </div>
+                <span className="text-sm font-medium text-ink-muted">{s.label}</span>
+              </span>
+              <span className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[32px] font-semibold leading-9 tracking-tight text-ink">{s.value}</span>
+                <button className="text-[13px] font-semibold text-brand-600 hover:underline">{s.action}</button>
+              </span>
             </div>
           );
         })}
@@ -79,124 +55,168 @@ export function FunnelCard() {
   );
 }
 
-export function StudentConnects() {
-  const connects = buildConnects(40);
-  return (
-    <section className="card flex flex-col p-5">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-ink">Student connects</h2>
-        <button className="text-sm font-medium text-brand-600 hover:underline">View more</button>
-      </div>
-      <ul className="scroll-thin -mx-1 max-h-[360px] divide-y divide-line/70 overflow-y-auto px-1">
-        {connects.map((c, i) => (
-          <li key={i} className="flex items-center gap-3 py-2.5">
-            <Avatar initials={c.student.initials} colorKey={c.student.name} size="md" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-ink">{c.student.name}</p>
-              <p className="truncate text-xs text-ink-muted">Paid {c.amount} · {c.when}</p>
-            </div>
-            <Link
-              href={`/chats?id=${c.student.id}`}
-              aria-label="Chat"
-              className="grid h-9 w-9 place-items-center rounded-full text-ink-muted hover:bg-slate-100 hover:text-ink"
-            >
-              <MessageSquare className="h-[18px] w-[18px]" />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+export function FunnelCard() {
+  const [range, setRange] = useState<"7" | "30" | "90">("30");
+  const v = funnelRanges[range];
+  const pct = (a: number, b: number) => Math.round((a / b) * 100) + "%";
 
-function KindBadge({ kind }: { kind: "Student" | "Parent" }) {
   return (
-    <span
-      className={cn(
-        "rounded-md px-1.5 py-0.5 text-[11px] font-medium",
-        kind === "Student" ? "bg-slate-100 text-slate-600" : "bg-amber-50 text-amber-700"
-      )}
-    >
-      {kind}
-    </span>
+    <section className="card flex flex-col gap-4 p-5">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base font-semibold tracking-tight text-ink">Your funnel</h2>
+        <div role="group" aria-label="Time period" className="flex gap-1 rounded-full bg-[#f0f0f9] p-1">
+          {(["7", "30", "90"] as const).map((k) => (
+            <button
+              key={k}
+              onClick={() => setRange(k)}
+              aria-pressed={range === k}
+              className={cn(
+                "h-8 rounded-full px-4 text-[13px] font-semibold transition-colors",
+                range === k ? "bg-[#03020c] text-white" : "text-ink-muted hover:text-ink"
+              )}
+            >
+              {k} days
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        {v.map((n, i) => (
+          <div key={i} className="flex items-center gap-4">
+            <div className="flex w-[148px] shrink-0 flex-col">
+              <span className="text-sm font-semibold leading-5 text-ink">{funnelLabels[i]}</span>
+              <span className="text-xs leading-4 text-ink-muted">
+                {i ? `${pct(n, v[i - 1])} of previous step` : `Last ${range} days`}
+              </span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <div
+                className={cn("h-6 rounded-md", i === 3 ? "bg-brand-600" : "bg-brand-200")}
+                style={{ width: `${Math.max(2, (n / v[0]) * 100)}%` }}
+              />
+            </div>
+            <span className="w-14 shrink-0 text-right text-lg font-semibold text-ink">{n.toLocaleString("en-IN")}</span>
+          </div>
+        ))}
+      </div>
+
+      <p className="border-t border-line pt-4 text-sm leading-5 text-ink-muted">
+        Your biggest drop is from profile viewed to booking started: {pct(v[2], v[1])} of viewers begin a booking
+      </p>
+    </section>
   );
 }
 
 export function UpcomingMeets() {
   return (
-    <section className="card flex flex-col p-5">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-ink">Upcoming meets</h2>
-        <Link href="/calls" className="text-sm font-medium text-brand-600 hover:underline">All →</Link>
+    <section className="card flex flex-col px-2 py-3">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 px-3">
+        <h2 className="text-base font-semibold tracking-tight text-ink">Upcoming meets</h2>
+        <Link href="/calls" className="text-[13px] font-semibold text-brand-600 hover:underline">See all</Link>
       </div>
-      <p className="mb-1 text-xs font-medium text-ink-muted">Today</p>
-      <ul className="scroll-thin -mx-1 max-h-[360px] divide-y divide-line/70 overflow-y-auto px-1">
-        {/* Ongoing */}
-        <li className="flex items-center gap-3 py-3">
-          <span className="w-14 shrink-0 text-xs font-medium text-ink-muted">{ongoingMeet.time}</span>
-          <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              {ongoingMeet.student.name} <KindBadge kind={ongoingMeet.student.kind} />
-            </p>
-            <p className="text-xs font-medium text-rose-600">{ongoingMeet.note}</p>
-          </div>
-          <Link href={`/calls`} className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">
-            Join now
+      {upcomingDays.map((d) => (
+        <div key={d.title}>
+          <h3 className="px-3 pb-1 pt-3 text-[13px] font-semibold leading-4 text-ink-muted">{d.title}</h3>
+          {d.meets.map((m, i) => (
+            <div
+              key={i}
+              className={cn("flex min-h-12 items-center gap-3 rounded-xl py-1 pl-3 pr-1", m.live && "bg-brand-50")}
+            >
+              <span className="w-[72px] shrink-0 text-sm font-semibold text-ink">{m.time}</span>
+              <div className="flex flex-1 flex-wrap items-baseline gap-x-3 py-1">
+                <span className="text-sm font-semibold leading-5 text-ink">{m.name}</span>
+                <span className="text-[13px] leading-5 text-ink-muted">{m.meta}</span>
+              </div>
+              {m.live && (
+                <Link
+                  href="/calls"
+                  className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
+                >
+                  <Video className="h-[18px] w-[18px]" strokeWidth={1.6} /> Join
+                </Link>
+              )}
+              <button aria-label="More options" className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-sunken">
+                <MoreHorizontal className="h-[18px] w-[18px]" />
+              </button>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+export function JourneyCard() {
+  return (
+    <section className="flex flex-col gap-5 rounded-3xl bg-gradient-to-br from-night via-night to-night-end p-6 text-white">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-base font-semibold">Your journey so far</h2>
+        <Link href="/profile" className="text-[13px] font-semibold text-brand-300 hover:underline">View profile</Link>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Star className="h-8 w-8 fill-rating text-rating" />
+        <span className="text-5xl font-semibold leading-none tracking-tight">{journey.rating}</span>
+        <span className="flex flex-col text-[13px] leading-[18px] text-white/70">
+          <span>Your rating</span>
+          <span className="font-semibold text-white">{journey.reviews}</span>
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-4">
+        <div className="flex flex-col gap-1">
+          <span className="flex items-center gap-2 text-[13px] text-white/70"><Eye className="h-4 w-4" strokeWidth={1.6} /> Total impressions</span>
+          <span className="text-2xl font-semibold tracking-tight">{journey.impressions}</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="flex items-center gap-2 text-[13px] text-white/70"><Users className="h-4 w-4" strokeWidth={1.6} /> Total connects</span>
+          <span className="text-2xl font-semibold tracking-tight">{journey.connects}</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function LatestCommunity() {
+  return (
+    <section className="card flex flex-col px-2 py-3">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 px-3 pb-1">
+        <h2 className="text-base font-semibold tracking-tight text-ink">Latest in community</h2>
+        <Link href="/community" className="text-[13px] font-semibold text-brand-600 hover:underline">See all</Link>
+      </div>
+
+      <div className="mx-1 mb-1 flex items-center gap-4 rounded-xl bg-brand-50 p-4">
+        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white text-brand-600 shadow-sm">
+          <PenLine className="h-7 w-7" strokeWidth={1.5} />
+        </span>
+        <div className="flex min-w-0 flex-col items-start gap-2">
+          <span className="text-[15px] font-semibold leading-5 text-ink">Write your first post</span>
+          <span className="text-[13px] leading-[19px] text-ink-muted">Share an admissions tip and let students get to know you</span>
+          <Link
+            href="/community"
+            className="inline-flex h-9 items-center gap-2 rounded-full border border-brand-200 bg-white px-4 text-sm font-semibold text-brand-600 hover:bg-brand-50"
+          >
+            <PenLine className="h-4 w-4" strokeWidth={1.6} /> Write a post
           </Link>
-          <button aria-label="Meet options" className="text-ink-faint hover:text-ink"><MoreVertical className="h-4 w-4" /></button>
-        </li>
-        {upcomingMeets.map((m, i) => (
-          <li key={i} className="flex items-center gap-3 py-3">
-            <span className="w-14 shrink-0 text-xs font-medium text-ink-muted">{m.time}</span>
-            <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                {m.student.name} <KindBadge kind={m.student.kind} />
-              </p>
-              <p className="text-xs text-ink-muted">{m.duration} · {m.note}</p>
-            </div>
-            <button className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-50">Join</button>
-            <button aria-label="Meet options" className="text-ink-faint hover:text-ink"><MoreVertical className="h-4 w-4" /></button>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-export function CommunityCard() {
-  return (
-    <section className="card p-6 text-center">
-      <h2 className="text-base font-semibold text-ink">Make your first post</h2>
-      <p className="mx-auto mt-1 max-w-xs text-sm text-ink-muted">Share an admissions tip in Community.</p>
-      <Link
-        href="/community"
-        className="mt-4 inline-flex rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
-      >
-        Write a post
-      </Link>
-    </section>
-  );
-}
-
-export function RecentActivity() {
-  const activity = buildActivity(26);
-  return (
-    <section className="card flex flex-col p-5">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-ink">Recent activity</h2>
-        <button className="text-sm font-medium text-brand-600 hover:underline">View more</button>
+        </div>
       </div>
-      <ul className="scroll-thin -mx-1 max-h-[520px] divide-y divide-line/70 overflow-y-auto px-1">
-        {activity.map((a, i) => (
-          <li key={i} className="flex items-center gap-3 py-2.5">
-            <Avatar initials={a.initials} colorKey={a.name ?? "x"} muted={!a.initials} size="sm" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-ink">{a.name}</p>
-              <p className="truncate text-xs text-ink-muted">{a.action} · {a.when}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+
+      {latestPosts.map((p, i) => (
+        <Link
+          key={i}
+          href="/community"
+          className="flex flex-col gap-2 border-b border-line px-3 py-4 last:border-0 hover:bg-page"
+        >
+          <span className="flex items-center gap-2">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-semibold text-brand-800">{p.initials}</span>
+            <span className="flex flex-col">
+              <span className="text-sm font-semibold leading-4 text-ink">{p.name}</span>
+              <span className="text-xs leading-4 text-ink-muted">{p.when}</span>
+            </span>
+          </span>
+          <span className="text-sm leading-[22px] text-ink">{p.text}</span>
+          <span className="text-xs leading-4 text-ink-muted">{p.stats}</span>
+        </Link>
+      ))}
     </section>
   );
 }
